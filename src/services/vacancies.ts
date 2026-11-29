@@ -1,4 +1,4 @@
-import { ACTION_ID } from './news';
+import { ACTION_ID, GEX_API_BASE_URL } from './news';
 
 export interface ActionVacancy {
   id: string;
@@ -31,7 +31,7 @@ export interface ActionVacancyPage {
   empty: boolean;
 }
 
-const VACANCY_ENDPOINT = 'https://gex.dev.nerds.cloudns.be/api/vaga';
+const VACANCY_ENDPOINT = `${GEX_API_BASE_URL}/vaga`;
 
 export async function fetchActionVacancies(page: number, size: number, signal: AbortSignal): Promise<ActionVacancyPage> {
   const params = new URLSearchParams({ page: String(page), size: String(size), acaoId: ACTION_ID });

@@ -25,8 +25,9 @@ export interface ActionNewsPage {
   empty: boolean;
 }
 
-export const ACTION_ID = '5b2d1c81-e289-4524-bee2-16252549a382';
-const NEWS_ENDPOINT = 'https://gex.dev.nerds.cloudns.be/api/noticia';
+export const ACTION_ID = '855a2957-7def-4b58-bc9f-05661c102352';
+export const GEX_API_BASE_URL = 'https://gex.nerds.cloudns.be/api';
+const NEWS_ENDPOINT = `${GEX_API_BASE_URL}/noticia`;
 
 export async function fetchActionNews(page: number, size: number, signal: AbortSignal): Promise<ActionNewsPage> {
   const params = new URLSearchParams({ page: String(page), size: String(size) });
